@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swadesh - About Us</title>
+
+  <!-- Bootstrap 5 + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --maroon: #6e0b0b;
+      --maroon-dark: #570808;
+      --gold: #b8741a;
+      --gold-light: #d9a441;
+      --cream: #fdf1d8;
+      --cream-light: #fff8ea;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #2b1a10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 8% 15%, rgba(217,164,65,.20), transparent 40%),
+        radial-gradient(circle at 92% 85%, rgba(217,164,65,.18), transparent 40%),
+        var(--cream);
+    }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      background: var(--cream-light);
+      border-bottom: 4px double var(--gold);
+      padding: .6rem 0;
+    }
+    .brand-logo { font-size: 3rem; color: var(--gold); line-height: 1; }
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--maroon);
+    }
+    .brand-tag {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: .95rem;
+      letter-spacing: .5px;
+    }
+    .navbar .nav-link {
+      color: var(--maroon);
+      font-weight: 500;
+      margin: 0 .3rem;
+      border-radius: 50px;
+      padding: .5rem 1.1rem;
+      transition: all .2s;
+    }
+    .navbar .nav-link i { margin-right: .35rem; }
+    .navbar .nav-link:hover { color: var(--gold); }
+    .navbar .nav-link.active {
+      background: var(--maroon);
+      color: #fff;
+    }
+    .btn-account {
+      background: var(--maroon);
+      color: #fff;
+      border-radius: 50px;
+      padding: .55rem 1.3rem;
+      font-weight: 500;
+    }
+    .btn-account:hover { background: var(--maroon-dark); color: #fff; }
+
+    /* ---------- Page Heading ---------- */
+    .page-head { text-align: center; padding: 1.5rem 0 1rem; }
+    .head-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; color: var(--gold); font-size: 2.4rem; max-width: 560px; margin: 0 auto;
+    }
+    .head-divider::before, .head-divider::after {
+      content: ""; flex: 1; height: 1.5px; background: var(--gold);
+    }
+    .page-head h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 3.6rem;
+      color: var(--maroon);
+      margin: 0;
+    }
+    .page-head .sub {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: var(--maroon);
+    }
+    .diamond {
+      width: 12px; height: 12px; background: var(--gold);
+      transform: rotate(45deg); margin: .6rem auto 0;
+    }
+
+    /* ---------- Main Layout ---------- */
+    .main-area { flex: 1; padding-bottom: 2.5rem; }
+
+    /* Left heritage art */
+    .heritage-panel {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .tricolor {
+      position: absolute;
+      top: 0; left: -4%;
+      width: 75%;
+      transform: rotate(-22deg);
+      transform-origin: left top;
+      z-index: 1;
+    }
+    .tricolor span {
+      display: block; height: 22px; margin-bottom: 8px; border-radius: 30px;
+    }
+    .tricolor .saffron { background: linear-gradient(90deg, #ff9933, transparent); }
+    .tricolor .white   { background: linear-gradient(90deg, #f3e3c0, transparent); }
+    .tricolor .green   { background: linear-gradient(90deg, #138808, transparent); }
+
+    .heritage-icons {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: flex-end;
+      gap: 1.2rem; color: var(--gold);
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+    }
+    .heritage-icons i:nth-child(2) { font-size: 6rem; }
+    .heritage-icons i:nth-child(3) { font-size: 5.2rem; }
+    .discover {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: var(--maroon);
+      line-height: 1.1;
+      position: relative; z-index: 2;
+    }
+
+    /* Right content card */
+    .about-card {
+      background: var(--cream-light);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 20px;
+      padding: 1.6rem 2rem 1.2rem;
+      box-shadow: 0 10px 35px rgba(110,11,11,.13);
+    }
+    .about-block { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--gold-light); }
+    .about-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--maroon);
+      display: flex; align-items: center; gap: .8rem;
+      margin-bottom: .4rem;
+    }
+    .about-block h3 i { color: var(--gold); font-size: 1.8rem; }
+    .about-block p { margin: 0 0 0 0; padding-left: 2.9rem; font-size: 1rem; line-height: 1.7; }
+
+    .features { display: flex; text-align: center; }
+    .feature {
+      flex: 1; padding: .3rem .5rem;
+      border-right: 2px solid var(--gold-light);
+      color: var(--maroon);
+    }
+    .feature:last-child { border-right: none; }
+    .feature i { font-size: 2.2rem; display: block; }
+    .feature span { font-size: .95rem; line-height: 1.25; display: block; margin-top: .2rem; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--maroon);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 1rem 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+    }
+    footer .line {
+      display: inline-block; width: 22%; height: 1px;
+      background: var(--gold-light); vertical-align: middle; margin: 0 1rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 991px) {
+      .page-head h1 { font-size: 2.6rem; }
+      .heritage-panel { min-height: 320px; }
+      .heritage-icons { font-size: 3rem; }
+      .heritage-icons i:nth-child(2) { font-size: 4rem; }
+      .discover { text-align: center; font-size: 2rem; }
+      footer .line { display: none; }
+      footer { font-size: 1.1rem; }
+    }
+    @media (max-width: 575px) {
+      .about-block p { padding-left: 0; }
+      .features { flex-wrap: wrap; }
+      .feature { flex: 1 1 50%; border-right: none; padding: .8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+        <span class="brand-logo"><i class="bi bi-flower1"></i></span>
+        <span>
+          <span class="brand-title d-block">Swadesh</span>
+          <span class="brand-tag">Tradition &bull; Culture &bull; Pride</span>
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="nav">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-house-fill"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-bag-fill"></i>Shop</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-info-circle-fill"></i>About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-headset"></i>Contact</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <a class="btn btn-account" href="#"><i class="bi bi-person-fill me-2"></i>My Account <i class="bi bi-chevron-down ms-1 small"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADING -->
+  <header class="page-head">
+    <div class="container">
+      <div class="head-divider"><i class="bi bi-flower1"></i></div>
+      <h1>About Us</h1>
+      <div class="sub">Rooted in Tradition, Crafted for You</div>
+      <div class="diamond"></div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-area">
+    <div class="container">
+      <div class="row align-items-center g-4">
+
+        <!-- Left: Heritage art -->
+        <div class="col-lg-5">
+          <div class="heritage-panel">
+            <div class="tricolor">
+              <span class="saffron"></span><span class="white"></span><span class="green"></span>
+            </div>
+            <div class="heritage-icons">
+              <i class="bi bi-bank2"></i>
+              <i class="bi bi-building"></i>
+              <i class="bi bi-person-arms-up"></i>
+              <i class="bi bi-flower3"></i>
+            </div>
+            <div class="discover">Discover India's<br>Timeless Traditions.</div>
+          </div>
+        </div>
+
+        <!-- Right: About content -->
+        <div class="col-lg-7">
+          <div class="about-card">
+
+            <div class="about-block">
+              <h3><i class="bi bi-flower1"></i>Our Story</h3>
+              <p>Swadesh was born from a simple idea — to bring the rich heritage and timeless traditions of India closer to you. We celebrate our culture through handcrafted products, traditional wear, and authentic Indian treasures that carry the essence of our roots.</p>
+            </div>
+
+            <div class="about-block">
+              <h3><i class="bi bi-flower1"></i>Our Mission</h3>
+              <p>To promote Indian culture and support local artisans by offering high-quality, handcrafted and traditional products, while providing a seamless and joyful shopping experience.</p>
+            </div>
+
+            <div class="about-block">
+              <h3><i class="bi bi-flower1"></i>Our Vision</h3>
+              <p>To become a trusted platform that connects people with the heart of India — its traditions, art, and craftsmanship — across the world.</p>
+            </div>
+
+            <div class="features">
+              <div class="feature">
+                <i class="bi bi-shield-check"></i>
+                <span>Trusted<br>Shopping</span>
+              </div>
+              <div class="feature">
+                <i class="bi bi-cup-hot-fill"></i>
+                <span>Authentic<br>Products</span>
+              </div>
+              <div class="feature">
+                <i class="bi bi-truck"></i>
+                <span>Fast &amp; Reliable<br>Delivery</span>
+              </div>
+              <div class="feature">
+                <i class="bi bi-heart"></i>
+                <span>Support<br>Indian Artisans</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="line"></span>
+    <i class="bi bi-flower1 mx-2"></i> Swadesh - Bringing India Closer to You
+    <span class="line"></span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
